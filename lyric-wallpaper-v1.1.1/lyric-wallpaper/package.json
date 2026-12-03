@@ -1,0 +1,22 @@
+{
+  "name": "lyric-wallpaper",
+  "version": "1.1.0",
+  "description": "Live lyrics wallpaper for Windows, synced to Spotify",
+  "main": "main.js",
+  "author": "Lyric Wallpaper contributors",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --publish never" },
+  "dependencies": { "koffi": "^2.9.0" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.local.lyricwallpaper",
+    "productName": "Lyric Wallpaper",
+    "files": ["main.js", "preload.js", "renderer/**", "ui/**"],
+    "extraResources": [{ "from": "media.ps1", "to": "media.ps1" }],
+    "npmRebuild": false,
+    "asarUnpack": ["node_modules/koffi/**"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "LyricWallpaper-Setup-${version}.${ext}" },
+    "portable": { "artifactName": "LyricWallpaper-Portable.${ext}" }
+  }
+}

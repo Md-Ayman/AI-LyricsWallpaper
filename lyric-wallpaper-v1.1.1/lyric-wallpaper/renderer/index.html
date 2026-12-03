@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' file: data:; media-src file:; font-src file: data:">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  #bgv, #bgi { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 0; }
+  canvas { position: fixed; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; }
+</style>
+</head>
+<body>
+<video id="bgv" muted loop autoplay playsinline></video>
+<img id="bgi" alt="">
+<canvas id="c"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
